@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ cv.name }} — CV (Harvard Layout)</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 1.5cm 1.5cm 1.5cm 1.5cm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Georgia", "Times New Roman", Times, serif;
+      font-size: 9.5pt;
+      line-height: 1.4;
+      color: #111;
+      background: #fff;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Centered Header Section */
+    .header-container {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .name {
+      font-size: 20pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #000;
+      margin-bottom: 4px;
+    }
+
+    .title {
+      font-size: 10pt;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #444;
+      margin-bottom: 8px;
+    }
+
+    .contact-info {
+      font-size: 8.5pt;
+      color: #333;
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 8px;
+    }
+
+    .contact-info span {
+      display: inline-block;
+    }
+
+    .contact-separator {
+      color: #777;
+      font-weight: normal;
+    }
+
+    /* Section Headings */
+    .section {
+      margin-top: 14px;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 11pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #000;
+      margin-bottom: 2px;
+      padding-bottom: 2px;
+      border-bottom: 1px solid #000;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    .summary {
+      text-align: justify;
+      font-size: 9.5pt;
+      color: #111;
+      margin-top: 4px;
+    }
+
+    /* Skills List */
+    .skills-line {
+      font-size: 9.5pt;
+      font-weight: normal;
+      color: #222;
+      text-align: left;
+      line-height: 1.5;
+      margin-top: 4px;
+    }
+
+    .skills-dot {
+      color: #444;
+      margin: 0 5px;
+      font-weight: bold;
+    }
+
+    /* Entry Structure */
+    .entry {
+      margin-bottom: 10px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 2px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    .entry-left {
+      font-weight: bold;
+      font-size: 10pt;
+      color: #000;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .entry-left span.subtitle-separator {
+      font-weight: normal;
+      color: #555;
+    }
+
+    .entry-left span.subtitle {
+      font-weight: normal;
+      font-style: italic;
+      color: #333;
+    }
+
+    .company-line {
+      font-size: 9.5pt;
+      font-weight: bold;
+      color: #222;
+      margin-bottom: 2px;
+    }
+
+    .role-title {
+      font-style: italic;
+      color: #333;
+    }
+
+    .entry-right {
+      font-size: 9.5pt;
+      color: #222;
+      font-weight: bold;
+      white-space: nowrap;
+      margin-left: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Bullets */
+    .bullets {
+      padding-left: 15px;
+      list-style-type: disc;
+      margin-top: 3px;
+    }
+
+    .bullets li {
+      margin-bottom: 2px;
+      font-size: 9.5pt;
+      text-align: justify;
+      color: #222;
+      padding-left: 2px;
+    }
+
+    /* Linear flow bottom styles */
+    .edu-block, .honor-block, .lang-block {
+      margin-bottom: 8px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .edu-head, .honor-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1px;
+    }
+
+    .edu-institution, .honor-name {
+      font-weight: bold;
+      color: #000;
+    }
+
+    .edu-degree {
+      font-style: italic;
+      color: #222;
+    }
+
+    .edu-period, .honor-period {
+      font-weight: bold;
+      color: #222;
+    }
+
+    .edu-detail, .honor-issuer {
+      font-size: 9.5pt;
+      color: #333;
+      margin-top: 1px;
+    }
+
+    .lang-line {
+      font-size: 9.5pt;
+      margin-bottom: 2px;
+      color: #222;
+    }
+
+    .lang-line strong {
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <div class="cv">
+    <!-- Header -->
+    <div class="header-container">
+      <div class="name">{{ cv.name }}</div>
+      <div class="title">{{ cv.title }}</div>
+      <div class="contact-info">
+        {% set contact_items = [] %}
+        {% if cv.contact.email %}
+          {% set _ = contact_items.append('<a href="mailto:' ~ cv.contact.email ~ '">' ~ cv.contact.email | upper ~ '</a>') %}
+        {% endif %}
+        {% if cv.contact.phone %}
+          {% set _ = contact_items.append(cv.contact.phone | upper) %}
+        {% endif %}
+        {% if cv.contact.age %}
+          {% set _ = contact_items.append(cv.contact.age | upper) %}
+        {% endif %}
+        {% if cv.contact.location %}
+          {% set _ = contact_items.append(cv.contact.location | upper) %}
+        {% endif %}
+        {% if cv.contact.website %}
+          {% set _ = contact_items.append('<a href="' ~ (cv.contact.website if 'http' in cv.contact.website else 'https://' ~ cv.contact.website) ~ '" target="_blank">' ~ cv.contact.website | upper ~ '</a>') %}
+        {% endif %}
+
+        {% for item in contact_items %}
+          <span>{{ item | safe }}</span>{% if not loop.last %}<span class="contact-separator">&nbsp;|&nbsp;</span>{% endif %}
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Summary -->
+    {% if cv.summary %}
+    <div class="section">
+      <div class="section-title">{{ cv.section_titles.summary }}</div>
+      <p class="summary">{{ cv.summary }}</p>
+    </div>
+    {% endif %}
+
+    <!-- Education First -->
+    {% if cv.education_first and cv.education %}
+    <div class="section">
+      <div class="section-title">{{ cv.section_titles.education }}</div>
+      {% for ed in cv.education %}
+      <div class="edu-block">
+        <div class="edu-head">
+          <div class="edu-institution">{{ ed.institution }}</div>
+          <div class="edu-period">{{ ed.period }}</div>
+        </div>
+        <div class="edu-degree">{{ ed.degree }}</div>
+        {% if ed.details %}<div class="edu-detail">{{ ed.details }}</div>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Skills -->
+    {% if cv.skills %}
+    <div class="section">
+      <div class="section-title">{{ cv.section_titles.skills }}</div>
+      <p class="skills-line">
+        {% for skill in cv.skills %}
+          <span>{{ skill }}{% if not loop.last %}<span class="skills-dot">&nbsp;&bull;&nbsp;</span>{% endif %}</span>
+        {% endfor %}
+      </p>
+    </div>
+    {% endif %}
+
+    <!-- Experience -->
+    {% if cv.experience %}
+    <div class="section">
+      <div class="section-title">{{ cv.section_titles.experience }}</div>
+      {% for e in cv.experience %}
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-left">
+            {{ e.role }}
+            {% if e.company %}
+              <span class="subtitle-separator"> — </span><span class="subtitle">{{ e.company }}</span>
+            {% endif %}
+          </div>
+          <div class="entry-right">{{ e.period }}</div>
+        </div>
+        {% if e.bullets %}
+        <ul class="bullets">
+          {% for b in e.bullets %}
+          <li>{{ b }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Projects -->
+    {% if cv.projects %}
+    <div class="section">
+      <div class="section-title">{{ cv.projects_section_title }}</div>
+      {% for p in cv.projects %}
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-left">
+            {{ p.name }}
+            {% if p.stack %}
+              <span class="subtitle-separator"> — </span><span class="subtitle">{{ p.stack }}</span>
+            {% endif %}
+          </div>
+          <div class="entry-right">Project</div>
+        </div>
+        {% if p.bullets %}
+        <ul class="bullets">
+          {% for b in p.bullets %}
+          <li>{{ b }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Education (Stacked vertically) -->
+    {% if not cv.education_first and cv.education %}
+    <div class="section">
+      <div class="section-title">{{ cv.section_titles.education }}</div>
+      {% for ed in cv.education %}
+      <div class="edu-block">
+        <div class="edu-head">
+          <div class="edu-institution">{{ ed.institution }}</div>
+          <div class="edu-period">{{ ed.period }}</div>
+        </div>
+        <div class="edu-degree">{{ ed.degree }}</div>
+        {% if ed.details %}<div class="edu-detail">{{ ed.details }}</div>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Honors & Certifications (Stacked vertically) -->
+    {% if cv.honors %}
+    <div class="section">
+      <div class="section-title">{{ cv.section_titles.honors }}</div>
+      {% for h in cv.honors %}
+      <div class="honor-block">
+        <div class="honor-head">
+          <div class="honor-name">{{ h.name }}</div>
+          <div class="honor-period">{{ h.period }}</div>
+        </div>
+        {% if h.issuer %}<div class="honor-issuer">{{ h.issuer }}</div>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Languages (Stacked vertically) -->
+    {% if cv.languages %}
+    <div class="section">
+      <div class="section-title">{{ cv.section_titles.languages }}</div>
+      {% for lang in cv.languages %}
+      <div class="lang-line">
+        <strong>{{ lang.language }}</strong> <span>({{ lang.level }})</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+  </div>
+</body>
+</html>

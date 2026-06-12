@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ cv.name }} — CV</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 1.35cm 1.5cm 1.4cm 1.5cm;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Arial", "Helvetica Neue", Helvetica, sans-serif;
+      font-size: 9pt;
+      line-height: 1.4;
+      color: #333;
+      background: #fff;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 8px;
+    }
+
+    .header-left {
+      flex: 1;
+      padding-right: 15px;
+    }
+
+    .name {
+      font-family: "Arial Black", "Impact", sans-serif;
+      font-size: 24pt;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      color: #000;
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .title {
+      font-size: 10pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #555;
+    }
+
+    .header-right {
+      text-align: right;
+      font-size: 10pt;
+      color: #555;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin-bottom: 3px;
+    }
+    
+    .contact-item svg {
+      margin-right: 6px;
+      width: 10px;
+      height: 10px;
+      fill: #444;
+    }
+
+    .header-divider {
+      border-top: 3px solid #000;
+      margin-bottom: 12px;
+    }
+
+    .section {
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 14pt;
+      font-weight: 700;
+      color: #000;
+      margin-bottom: 4px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    .section-divider {
+      border-top: 1px solid #ccc;
+      margin-bottom: 8px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    .summary {
+      text-align: justify;
+      font-size: 10pt;
+      color: #222;
+    }
+
+    .skills-line {
+      font-size: 10pt;
+      font-weight: 600;
+      color: #333;
+      text-align: left;
+      line-height: 1.6;
+    }
+
+    .skills-line > span.skill-item {
+      white-space: nowrap;
+    }
+
+    .skills-dot {
+      color: #999;
+      margin: 0 4px;
+      font-weight: normal;
+    }
+
+    .entry {
+      margin-bottom: 10px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 3px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    .entry-left {
+      font-weight: 700;
+      font-size: 12pt;
+      color: #000;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .entry-left span.company {
+      font-weight: 400;
+      color: #333;
+    }
+
+    .company-line {
+      font-size: 10pt;
+      font-weight: 400;
+      color: #444;
+      margin: 1px 0 4px 0;
+      font-style: italic;
+    }
+
+    .entry-right {
+      font-size: 10pt;
+      color: #555;
+      white-space: nowrap;
+      margin-left: 10px;
+      flex-shrink: 0;
+      max-width: 55%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .entry-sub {
+      font-size: 10pt;
+      color: #444;
+      margin-bottom: 3px;
+    }
+
+    .bullets {
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .bullets li {
+      position: relative;
+      padding-left: 10px;
+      margin-bottom: 3px;
+      font-size: 10pt;
+      text-align: justify;
+      color: #333;
+    }
+
+    .bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #666;
+    }
+
+    /* Bottom Grid */
+    .bottom-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      margin-top: 14px;
+    }
+
+    .col-left, .col-right {
+      flex: 1;
+    }
+    
+    .col-right {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .edu-block, .honor-block {
+      margin-bottom: 8px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    .edu-degree, .honor-name {
+      font-weight: 700;
+      font-size: 11pt;
+      color: #000;
+    }
+
+    .edu-line, .honor-sub {
+      font-size: 10pt;
+      color: #444;
+    }
+
+    .edu-detail {
+      font-size: 10pt;
+      color: #555;
+      margin-top: 1px;
+    }
+    
+    .lang-line {
+      font-size: 10pt;
+      margin-bottom: 2px;
+      color: #000;
+    }
+    
+    .lang-line span {
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="cv">
+    <div class="header-container">
+      <div class="header-left">
+        <div class="name">{{ cv.name }}</div>
+        <div class="title">{{ cv.title }}</div>
+      </div>
+      <div class="header-right">
+        {% if cv.contact.email %}
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <a href="mailto:{{ cv.contact.email }}">{{ cv.contact.email | upper }}</a>
+        </div>
+        {% endif %}
+        {% if cv.contact.phone %}
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          {{ cv.contact.phone | upper }}
+        </div>
+        {% endif %}
+        {% if cv.contact.age %}
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          {{ cv.contact.age | upper }}
+        </div>
+        {% endif %}
+        {% if cv.contact.location %}
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          {{ cv.contact.location | upper }}
+        </div>
+        {% endif %}
+        {% if cv.contact.website %}
+        <div class="contact-item">
+          <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.91-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.34.16-2h4.68c.09.66.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
+          <a href="{{ cv.contact.website if 'http' in cv.contact.website else 'https://' ~ cv.contact.website }}" target="_blank">{{ cv.contact.website | upper }}</a>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    <div class="header-divider"></div>
+
+    {% if cv.summary %}
+    <div class="section">
+      <div class="section-title">{{ cv.section_titles.summary }}</div>
+      <div class="section-divider"></div>
+      <p class="summary">{{ cv.summary }}</p>
+    </div>
+    {% endif %}
+
+    {% if cv.education_first and cv.education %}
+    <div class="section">
+      <div class="section-title">{{ cv.section_titles.education }}</div>
+      <div class="section-divider"></div>
+      {% for ed in cv.education %}
+      <div class="edu-block" style="margin-bottom: 8px;">
+        <div class="edu-degree" style="font-weight: 700; font-size: 11pt; color: #000;">{{ ed.degree }}</div>
+        <div class="edu-line" style="font-size: 10pt; color: #444;">{{ ed.institution }}{% if ed.period %} &middot; {{ ed.period }}{% endif %}</div>
+        {% if ed.details %}<div class="edu-detail" style="font-size: 10pt; color: #555; margin-top: 1px;">{{ ed.details }}</div>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if cv.skills %}
+    <div class="section">
+      <div class="section-title">{{ cv.section_titles.skills }}</div>
+      <div class="section-divider"></div>
+      <p class="skills-line">
+        {% for skill in cv.skills %}
+          <span class="skill-item">{{ skill }}{% if not loop.last %}<span class="skills-dot">&nbsp;&nbsp;&middot;&nbsp;&nbsp;</span>{% endif %}</span>
+        {% endfor %}
+      </p>
+    </div>
+    {% endif %}
+
+    {% if cv.experience %}
+    <div class="section">
+      <div class="section-title">{{ cv.section_titles.experience }}</div>
+      <div class="section-divider"></div>
+      {% for e in cv.experience %}
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-left">{{ e.role }}</div>
+          <div class="entry-right">{{ e.period }}</div>
+        </div>
+        {% if e.company %}<div class="company-line">{{ e.company }}</div>{% endif %}
+        {% if e.bullets %}
+        <ul class="bullets">
+          {% for b in e.bullets %}
+          <li>{{ b }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if cv.projects %}
+    <div class="section">
+      <div class="section-title">{{ cv.projects_section_title }}</div>
+      <div class="section-divider"></div>
+      {% for p in cv.projects %}
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-left">{{ p.name }}</div>
+          <div class="entry-right">{{ p.stack }}</div>
+        </div>
+        {% if p.bullets %}
+        <ul class="bullets">
+          {% for b in p.bullets %}
+          <li>{{ b }}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="bottom-grid">
+      <div class="col-left">
+        {% if not cv.education_first and cv.education %}
+        <div class="section" style="margin-top: 0;">
+          <div class="section-title">{{ cv.section_titles.education }}</div>
+          <div class="section-divider"></div>
+          {% for ed in cv.education %}
+          <div class="edu-block">
+            <div class="edu-degree">{{ ed.degree }}</div>
+            <div class="edu-line">{{ ed.institution }}{% if ed.period %} &middot; {{ ed.period }}{% endif %}</div>
+            {% if ed.details %}<div class="edu-detail">{{ ed.details }}</div>{% endif %}
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+      <div class="col-right">
+        {% if cv.honors %}
+        <div class="section" style="margin-top: 0;">
+          <div class="section-title">{{ cv.section_titles.honors }}</div>
+          <div class="section-divider"></div>
+          {% for h in cv.honors %}
+          <div class="honor-block">
+            <div class="honor-name">{{ h.name }}</div>
+            <div class="honor-sub">{{ h.period }}{% if h.issuer %} &middot; {{ h.issuer }}{% endif %}</div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if cv.languages %}
+        <div class="section">
+          <div class="section-title">{{ cv.section_titles.languages }}</div>
+          <div class="section-divider"></div>
+          {% for lang in cv.languages %}
+          <div class="lang-line"><strong>{{ lang.language }}</strong> <span>({{ lang.level }})</span></div>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</body>
+</html>

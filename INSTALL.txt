@@ -1,0 +1,84 @@
+========================================================================
+             CARA INSTALL & MENJALANKAN ATS CV BUILDER DI VS CODE
+========================================================================
+
+Aplikasi ini memiliki backend berbasis Python (FastAPI) dan frontend berbasis 
+React + Vite. Ikuti panduan di bawah ini untuk menginstal dan menjalankannya.
+
+------------------------------------------------------------------------
+PRASYARAT (PREREQUISITES)
+------------------------------------------------------------------------
+Pastikan komputer Anda sudah terinstal:
+1. Python (versi 3.10 ke atas)
+2. Node.js (versi 18 ke atas) & npm
+3. VS Code
+
+------------------------------------------------------------------------
+CARA CEPAT (MENGGUNAKAN OTOMATISASI SCRIPT)
+------------------------------------------------------------------------
+1. Buka folder proyek "cv-ats-builder" di VS Code.
+2. Buka Terminal Terintegrasi di VS Code (Ctrl + ` atau menu Terminal -> New Terminal).
+3. Jalankan script sesuai dengan Sistem Operasi Anda:
+
+   - Untuk Linux / macOS:
+     Jalankan perintah berikut:
+     $ chmod +x start.sh
+     $ ./start.sh
+
+   - Untuk Windows:
+     Jalankan perintah berikut di Command Prompt (cmd) atau PowerShell:
+     $ start.bat
+
+4. Script akan otomatis membuat virtual environment Python, menginstal semua 
+   dependensi backend dan frontend, mem-build frontend, serta menjalankan server.
+5. Setelah selesai, buka browser Anda dan buka alamat:
+   http://127.0.0.1:8788
+
+------------------------------------------------------------------------
+PENGATURAN API KEY (PENTING!)
+------------------------------------------------------------------------
+Agar fitur AI (untuk menyusun & mengoptimasi CV) dapat berfungsi:
+1. Buka file "backend/.env" yang baru dibuat di VS Code.
+2. Cari baris berikut:
+   GEMINI_API_KEY=
+3. Isi dengan API Key dari Google AI Studio milik Anda (bisa didapatkan secara gratis 
+   di https://aistudio.google.com/). Contoh:
+   GEMINI_API_KEY=AIzaSyA...
+4. Simpan file (Ctrl + S) lalu jalankan ulang server.
+
+------------------------------------------------------------------------
+CARA MANUAL (JIKA SCRIPT OTOMATIS GAGAL)
+------------------------------------------------------------------------
+Jika Anda ingin menginstal secara manual satu per satu:
+
+1. Setup Backend:
+   $ cd backend
+   $ python3 -m venv .venv
+   
+   # Aktifkan virtual environment:
+   # (Linux/macOS):
+   $ source .venv/bin/activate
+   # (Windows CMD):
+   $ .venv\Scripts\activate
+   # (Windows PowerShell):
+   $ .venv\Scripts\Activate.ps1
+   
+   # Instal dependensi Python & Playwright untuk ekspor PDF:
+   $ pip install -r requirements.txt
+   $ playwright install chromium
+   
+   # Salin file env & isi API key:
+   # (Linux/macOS):
+   $ cp .env.example .env
+   # (Windows):
+   $ copy .env.example .env
+   
+   # Jalankan backend server:
+   $ python run.py
+
+2. Setup Frontend (Buka terminal baru):
+   $ cd frontend
+   $ npm install
+   $ npm run build
+
+3. Buka browser di http://127.0.0.1:8788
